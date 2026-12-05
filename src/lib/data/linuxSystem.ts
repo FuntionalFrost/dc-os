@@ -219,7 +219,7 @@ tcp   LISTEN  0      244          127.0.0.1:5432        0.0.0.0:*      users:(("
 	},
 	{
 		tool: 'lsof (List Open Files)',
-		command: 'sudo lsof -i :22',
+		command: 'sudo lsof -P -n -i :22',
 		purpose: 'Find exact process and user holding a specific TCP or UDP port.',
 		flagBreakdown:
 			'-i :<port> (filter by network port) | -P (prevent converting port numbers to names) | -n (prevent hostname DNS lookups)',

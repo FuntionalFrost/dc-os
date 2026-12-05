@@ -37,16 +37,16 @@ export const mockResponses: Record<string, string> = {
 	sudo: '\r\nusage: sudo -h | -K | -k | -V\r\nusage: sudo -v [-AknS] [-g group] [-p prompt] [-u user]\r\nusage: sudo -l [-AknS] [-g group] [-p prompt] [-U user] [-u user] [command ...]\r\nusage: sudo [-AbEHknPS] [-C num] [-D directory] [-g group] [-p prompt] [-u user] [VAR=value] command\r\n\r\nKey variations:\r\n  \x1b[33msudo -l\x1b[0m         — list allowed commands and privileges\r\n  \x1b[33msudo -i\x1b[0m         — login as root with sanitized environment\r\n  \x1b[33msudo su -\x1b[0m       — switch user to root with root profile\r\n  \x1b[33msudo visudo\x1b[0m     — safe /etc/sudoers file editor with syntax validation\r\n',
 
 	'sudo -l':
-		'\r\nMatching Defaults entries for root on dc-rack-04:\r\n    env_reset, mail_badpass, secure_path=/usr/local/sbin\\:/usr/local/bin\\:/usr/sbin\\:/usr/bin\\:/sbin\\:/bin\\:/snap/bin, use_pty\r\n\r\nUser root may run the following commands on dc-rack-04:\r\n    (ALL : ALL) ALL\r\n    (ALL) NOPASSWD: /usr/bin/systemctl restart nginx, /usr/bin/ipmitool *\r\n',
+		'\r\nMatching Defaults entries for sysadmin on dc-node-01:\r\n    env_reset, mail_badpass, secure_path=/usr/local/sbin\\:/usr/local/bin\\:/usr/sbin\\:/usr/bin\\:/sbin\\:/bin\\:/snap/bin, use_pty\r\n\r\nUser sysadmin may run the following commands on dc-node-01:\r\n    (ALL : ALL) ALL\r\n    (ALL) NOPASSWD: /usr/bin/systemctl restart nginx, /usr/bin/ipmitool *\r\n',
 
 	'sudo su':
-		'\r\n\x1b[1;33m[NOTICE]\x1b[0m Switching to root shell via su (inherits caller env):\r\n\x1b[1;32mroot@dc-rack-04\x1b[0m:\x1b[1;34m/home/sysadmin\x1b[0m# whoami\r\nroot\r\n\x1b[36mTip: Use "sudo -i" instead of "sudo su" to ensure environment variables are safely reset.\x1b[0m\r\n',
+		'\r\n\x1b[1;33m[NOTICE]\x1b[0m Switching to root shell via su (inherits caller env):\r\n\x1b[1;32mroot@dc-node-01\x1b[0m:\x1b[1;34m/home/sysadmin\x1b[0m# whoami\r\nroot\r\n\x1b[36mTip: Use "sudo -i" instead of "sudo su" to ensure environment variables are safely reset.\x1b[0m\r\n',
 
 	'sudo su -':
-		'\r\n\x1b[1;32mroot@dc-rack-04\x1b[0m:\x1b[1;34m/root\x1b[0m# whoami\r\nroot\r\n\x1b[32mEnvironment initialized: HOME=/root USER=root SHELL=/bin/bash LOGNAME=root\x1b[0m\r\n',
+		'\r\n\x1b[1;32mroot@dc-node-01\x1b[0m:\x1b[1;34m/root\x1b[0m# whoami\r\nroot\r\n\x1b[32mEnvironment initialized: HOME=/root USER=root SHELL=/bin/bash LOGNAME=root\x1b[0m\r\n',
 
 	'sudo -i':
-		'\r\n\x1b[1;32mroot@dc-rack-04\x1b[0m:\x1b[1;34m~#\x1b[0m whoami\r\nroot\r\n\x1b[1;34m[LOGIN SHELL INITIALIZED]\x1b[0m Sourced /root/.profile & /root/.bashrc. Working directory: /root\r\n',
+		'\r\n\x1b[1;32mroot@dc-node-01\x1b[0m:\x1b[1;34m~#\x1b[0m whoami\r\nroot\r\n\x1b[1;34m[LOGIN SHELL INITIALIZED]\x1b[0m Sourced /root/.profile & /root/.bashrc. Working directory: /root\r\n',
 
 	su: '\r\nPassword: \r\nsu: Authentication failure (Direct "su" is restricted. Use "sudo -i" or "sudo su -")\r\n',
 
@@ -63,7 +63,7 @@ export const mockResponses: Record<string, string> = {
 	'df -i':
 		'\r\nFilesystem       Inodes  IUsed    IFree IUse% Mounted on\r\nudev           16382100    621 16381479    1% /dev\r\ntmpfs          16451680   1240 16450440    1% /run\r\n/dev/sda2      59310080 342110 58967970    1% /\r\n/dev/sda1             0      0        0     - /boot/efi\r\n/dev/nvme0n1  244191232 892110 243299122    1% /mnt/nvme-pool\r\n',
 
-	df: '\r\nFilesystem     1K-blocks     Used Available Use% Mounted on\r\n/dev/sda2      936353792 50331648 838459392   6% /\r\n/dev/nvme0n1  3758096384 12582912 3745513472  34% /mnt/nvme-pool\r\n\r\n\x1b[33mTip: Use "df -h" for human-readable (GB/TB) or "df -i" for inode utilization.\x1b[0m\r\n',
+	df: '\r\nFilesystem     1K-blocks       Used  Available Use% Mounted on\r\n/dev/sda2      936353792   50331648  838459392   6% /\r\n/dev/nvme0n1  3758096384 1277752770 2480343614  34% /mnt/nvme-pool\r\n\r\n\x1b[33mTip: Use "df -h" for human-readable (GB/TB) or "df -i" for inode utilization.\x1b[0m\r\n',
 
 	'du -sh':
 		'\r\n1.2G\t/var/log\r\n4.8G\t/var/lib/docker\r\n820M\t/usr/local\r\n34M\t/etc\r\n18G\t/home/sysadmin\r\n',
@@ -119,7 +119,7 @@ export const mockResponses: Record<string, string> = {
 
 	// System Information & Diagnostics
 	'uname -a':
-		'\r\nLinux dc-rack-04 6.8.0-40-generic #40-Ubuntu SMP PREEMPT_DYNAMIC x86_64 GNU/Linux\r\n',
+		'\r\nLinux dc-node-01 6.8.0-40-generic #40-Ubuntu SMP PREEMPT_DYNAMIC x86_64 GNU/Linux\r\n',
 
 	uptime: '\r\n 14:22:01 up 42 days,  3:17,  1 user,  load average: 0.12, 0.09, 0.07\r\n',
 
@@ -137,7 +137,7 @@ export const mockResponses: Record<string, string> = {
 	'dmidecode -t memory':
 		'\r\n# dmidecode 3.5\r\n\x1b[1;32mMemory Device\x1b[0m\r\n\tArray Handle: 0x1000\r\n\tTotal Width: 72 bits\r\n\tSize: \x1b[1;33m32 GB\x1b[0m\r\n\tForm Factor: DIMM\r\n\tType: DDR4\r\n\tSpeed: 3200 MT/s\r\n\tManufacturer: Micron Technology\r\n\tSerial Number: 28B492A1\r\n',
 
-	lshw: '\r\n\x1b[1;32mdc-rack-04\x1b[0m\r\n    description: Rack Server\r\n    product: PowerEdge R750\r\n    vendor: Dell Inc.\r\n    serial: 4X29M13\r\n  \x1b[1;33m*-cpu:0\x1b[0m\r\n       description: CPU\r\n       product: Intel(R) Xeon(R) Gold 6338 CPU @ 2.00GHz\r\n       width: 64 bits\r\n       capacity: 3600MHz\r\n  \x1b[1;33m*-memory\x1b[0m\r\n       description: System Memory\r\n       size: 128GiB\r\n  \x1b[1;33m*-network:0\x1b[0m\r\n       description: Ethernet interface\r\n       product: MT2892 Family [ConnectX-6 Dx]\r\n       vendor: Mellanox Technologies\r\n       logical name: eth0\r\n       speed: 25Gbit/s\r\n',
+	lshw: '\r\n\x1b[1;32mdc-node-01\x1b[0m\r\n    description: Rack Server\r\n    product: PowerEdge R750\r\n    vendor: Dell Inc.\r\n    serial: 4X29M13\r\n  \x1b[1;33m*-cpu:0\x1b[0m\r\n       description: CPU\r\n       product: Intel(R) Xeon(R) Gold 6338 CPU @ 2.00GHz\r\n       width: 64 bits\r\n       capacity: 3600MHz\r\n  \x1b[1;33m*-memory\x1b[0m\r\n       description: System Memory\r\n       size: 128GiB\r\n  \x1b[1;33m*-network:0\x1b[0m\r\n       description: Ethernet interface\r\n       product: MT2892 Family [ConnectX-6 Dx]\r\n       vendor: Mellanox Technologies\r\n       logical name: eth0\r\n       speed: 25Gbit/s\r\n',
 
 	'lshw -short':
 		'\r\nH/W path      Device      Class       Description\r\n===========================================================\r\n                          system      PowerEdge R750\r\n/0/0                      processor   Xeon Gold 6338\r\n/0/1                      memory      128GiB System Memory\r\n/0/2          eth0        network     MT2892 [ConnectX-6 Dx]\r\n/0/3          /dev/sda    storage     PERC H745 Front RAID\r\n/0/4          /dev/nvme0  storage     Samsung NVMe PM9A1\r\n',
@@ -187,10 +187,10 @@ export const mockResponses: Record<string, string> = {
 		'\r\n   1 | 09/03/2026 | 12:01:00 UTC | Temperature | CPU1 Temp | Lower Non-Critical going low\r\n   2 | 09/03/2026 | 11:54:33 UTC | Power Supply | PS1 Status | Presence detected\r\n   3 | 09/03/2026 | 08:22:11 UTC | Fan | System Fan1 | Lower Non-Critical going low\r\n',
 
 	dmesg:
-		'\r\n[\x1b[32m    0.000000\x1b[0m] Linux version 6.8.0-40-generic\r\n[\x1b[32m    0.000001\x1b[0m] BIOS-provided physical RAM map:\r\n[\x1b[32m    0.012443\x1b[0m] e1000e: Intel(R) PRO/1000 Network Driver\r\n[\x1b[32m    0.031021\x1b[0m] nvme nvme0: pci 0000:02:00.0, 64C dual-port SSD\r\n[\x1b[32m    0.048932\x1b[0m] \x1b[1;32meth0: Link is Up - 25Gbps/Full\x1b[0m\r\n',
+		'\r\n[\x1b[32m    0.000000\x1b[0m] Linux version 6.8.0-40-generic\r\n[\x1b[32m    0.000001\x1b[0m] BIOS-provided physical RAM map:\r\n[\x1b[32m    0.012443\x1b[0m] mlx5_core 0000:01:00.0: Mellanox ConnectX-6 Dx (25GbE) initialized\r\n[\x1b[32m    0.031021\x1b[0m] nvme nvme0: pci 0000:02:00.0, 64C dual-port SSD\r\n[\x1b[32m    0.048932\x1b[0m] \x1b[1;32meth0: Link is Up - 25Gbps/Full\x1b[0m\r\n',
 
 	'dmesg -T':
-		'\r\n[Mon Aug  3 10:00:01 2026] Linux version 6.8.0-40-generic\r\n[Mon Aug  3 10:00:02 2026] e1000e: Intel(R) PRO/1000 Network Driver\r\n[Mon Aug  3 10:00:03 2026] nvme nvme0: pci 0000:02:00.0, 64C dual-port SSD\r\n[Mon Aug  3 10:00:04 2026] \x1b[1;32meth0: Link is Up - 25Gbps/Full\x1b[0m\r\n',
+		'\r\n[Mon Aug  3 10:00:01 2026] Linux version 6.8.0-40-generic\r\n[Mon Aug  3 10:00:02 2026] mlx5_core 0000:01:00.0: Mellanox ConnectX-6 Dx (25GbE) initialized\r\n[Mon Aug  3 10:00:03 2026] nvme nvme0: pci 0000:02:00.0, 64C dual-port SSD\r\n[Mon Aug  3 10:00:04 2026] \x1b[1;32meth0: Link is Up - 25Gbps/Full\x1b[0m\r\n',
 
 	'ip route':
 		'\r\ndefault via 10.240.0.1 dev eth0 proto dhcp metric 100 \r\n10.240.0.0/24 dev eth0 proto kernel scope link src 10.240.0.45 \r\n',

@@ -8,9 +8,11 @@
 	let fiberNumberInput = $state<number | null>(1);
 	const debouncedFiberInput = useDebounce(() => fiberNumberInput, 100);
 
-	// Fallback protection for fiber strand inputs
+	// Fallback protection for fiber strand inputs (clamped to 1–144 per TIA-598-C matrix)
 	let validFiberNumber = $derived(
-		debouncedFiberInput.value && debouncedFiberInput.value > 0 ? debouncedFiberInput.value : 1
+		debouncedFiberInput.value && debouncedFiberInput.value > 0
+			? Math.min(144, Math.floor(debouncedFiberInput.value))
+			: 1
 	);
 
 	let calculatedTubeIndex = $derived(Math.floor((validFiberNumber - 1) / 12));

@@ -31,7 +31,7 @@ rx_crc_errors: 48921`,
 				modified: `# Bulkhead cleaned with one-click pen & re-seated
 Receiver signal average optical power: -3.85 dBm (Nominal)
 Laser bias current: 7.25 mA
-Link status: UP (10000baseT/Full)
+Link status: UP (10000baseSR/Full)
 rx_crc_errors: 0`
 			}
 		},

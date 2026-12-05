@@ -3,7 +3,7 @@
 [![Live Demo](https://img.shields.io/badge/Live_Demo-dc--os.pages.dev-00f0ff?style=flat&logo=cloudflarepages&logoColor=white)](https://dc-os.pages.dev/)
 [![GitHub Repo](https://img.shields.io/badge/GitHub-dc--os-181717?style=flat&logo=github&logoColor=white)](https://github.com/FuntionalFrost/dc-os)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Built with SvelteKit](https://img.shields.io/badge/SvelteKit-5-orange?logo=svelte)](https://kit.svelte.dev/)
+[![Built with SvelteKit 3](https://img.shields.io/badge/SvelteKit-3-orange?logo=svelte)](https://svelte.dev/docs/kit)
 [![Tailwind CSS v4](https://img.shields.io/badge/Tailwind-v4-38bdf8?logo=tailwindcss)](https://tailwindcss.com/)
 [![yaxa-svelte](https://img.shields.io/badge/yaxa--svelte-v2.13.0-6366f1?logo=svelte)](https://yaxa.vercel.app/)
 
@@ -60,9 +60,9 @@ $$\text{Loss Limit (dB)} = (\text{Length} \times \text{Attenuation}) + (\text{Ma
 
 ## 🛠️ Tech Stack
 
-- **Framework:** [SvelteKit 2](https://kit.svelte.dev/) with [Svelte 5](https://svelte.dev/) (Runes `$state`, `$derived`, `$effect`)
-- **UI & Component System:** [Yaxa](https://yaxa.vercel.app/) ([`yaxa-svelte@^2.10.0`](https://www.npmjs.com/package/yaxa-svelte)) — `<CommandPalette>`, `<Kbd>`, `<Progress>`, `<Meter>`, `useShortcuts`, `useClipboard`, `useDebounce`
-- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) with native design tokens (`night`, `dracula`, `dim` themes)
+- **Framework:** [SvelteKit 3](https://svelte.dev/docs/kit) with [Svelte 5](https://svelte.dev/) (Runes `$state`, `$derived`, `$effect`)
+- **UI & Component System:** [Yaxa](https://yaxa.vercel.app/) ([`yaxa-svelte@^2.13.0`](https://www.npmjs.com/package/yaxa-svelte)) — `<CommandPalette>`, `<Kbd>`, `<Progress>`, `<Meter>`, `<CodeDiff>`, `<EmptyState>`, `useShortcuts`, `useClipboard`, `useDebounce`
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) with native design tokens (`night`, `dracula`, `dim`, `nord`, `cyberpunk` themes)
 - **Terminal Engine:** [xterm.js](https://xtermjs.org/) & `@xterm/addon-fit`
 - **Iconography:** [Lucide Svelte](https://lucide.dev/guide/packages/lucide-svelte)
 - **Build Architecture:** Static Site Generation (SSG) via `@sveltejs/adapter-static`
@@ -73,8 +73,8 @@ $$\text{Loss Limit (dB)} = (\text{Length} \times \text{Attenuation}) + (\text{Ma
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) >= 20.0.0
-- [pnpm](https://pnpm.io/) >= 9.0.0
+- [Node.js](https://nodejs.org/) >= 24.0.0
+- [pnpm](https://pnpm.io/) >= 12.0.0
 
 ```bash
 # Install pnpm if you don't have it
@@ -132,7 +132,7 @@ Areas where help is especially appreciated:
 
 ## 💖 Acknowledgments
 
-- Made possible and fueled by [Yaxa](https://yaxa.vercel.app/) ([`yaxa-svelte`](https://www.npmjs.com/package/yaxa-svelte)) for Svelte 5 and SvelteKit 2.
+- Made possible and fueled by [Yaxa](https://yaxa.vercel.app/) ([`yaxa-svelte`](https://www.npmjs.com/package/yaxa-svelte)) for Svelte 5 and SvelteKit 3.
 
 ---
 

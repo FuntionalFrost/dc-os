@@ -54,19 +54,31 @@
 		const dbmVal = parseFloat(calculatedDbm);
 		if (isNaN(dbmVal))
 			return { label: 'NO SIGNAL', color: 'text-error', bg: 'bg-error/20 border-error/40' };
-		if (dbmVal >= -2.0 && dbmVal <= 0.5)
+		if (dbmVal > 2.5)
+			return {
+				label: 'CRITICAL OVERLOAD (OPTICAL SATURATION)',
+				color: 'text-error',
+				bg: 'bg-error/20 border-error/40'
+			};
+		if (dbmVal > 0.5)
+			return {
+				label: 'STRONG / HIGH RX (SHORT PATCH)',
+				color: 'text-success',
+				bg: 'bg-success/20 border-success/40'
+			};
+		if (dbmVal >= -2.0)
 			return {
 				label: 'EXCELLENT (OPTIMAL LAUNCH)',
 				color: 'text-success',
 				bg: 'bg-success/20 border-success/40'
 			};
-		if (dbmVal >= -9.5 && dbmVal < -2.0)
+		if (dbmVal >= -9.5)
 			return {
 				label: 'GOOD (STANDARD OPERATIONAL)',
 				color: 'text-success',
 				bg: 'bg-success/20 border-success/40'
 			};
-		if (dbmVal >= -14.0 && dbmVal < -9.5)
+		if (dbmVal >= -14.0)
 			return {
 				label: 'WARN (MARGINAL ATTENUATION)',
 				color: 'text-warning',
@@ -90,7 +102,7 @@
 		QSFP28: {
 			speed: '100 Gbps',
 			lanes: '4 Parallel x 25G',
-			optics: '850nm (SR4) / 1310nm (CWDM4)',
+			optics: '850nm (SR4) / CWDM 1271–1331nm (CWDM4)',
 			connector: 'MPO-12 or LC',
 			color: 'border-amber-500/40 text-amber-400 bg-amber-500/10'
 		},

@@ -21,14 +21,7 @@
 		Terminal,
 		X
 	} from '@lucide/svelte';
-	import {
-		CommandPalette,
-		Kbd,
-		useShortcuts,
-		YaxaApp,
-		type CommandItem,
-		type IconSource
-	} from 'yaxa-svelte';
+	import { CommandPalette, Kbd, YaxaApp, type CommandItem, type IconSource } from 'yaxa-svelte';
 	import { siteConfig } from '../site.config';
 	import type { LayoutRouteId } from './$types';
 	import './layout.css';
@@ -107,11 +100,6 @@
 	function closeDrawer() {
 		isDrawerOpen = false;
 	}
-
-	useShortcuts({
-		meta_k: () => (isPaletteOpen = !isPaletteOpen),
-		ctrl_k: () => (isPaletteOpen = !isPaletteOpen)
-	});
 
 	const commandPaletteItems = $derived.by<CommandItem[]>(() => {
 		const navIconMap: Record<string, IconSource> = {

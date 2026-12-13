@@ -81,8 +81,13 @@
 		printPrompt();
 	}
 
+	let pendingExternalCmd: string | null = null;
+
 	export function runExternalCommand(cmd: string) {
-		if (!term) return;
+		if (!term) {
+			pendingExternalCmd = cmd;
+			return;
+		}
 		term.write(cmd);
 		inputBuffer = cmd;
 		handleCommandExecution(cmd);
@@ -141,6 +146,46 @@
 					const cmdToRun = inputBuffer;
 					inputBuffer = '';
 					handleCommandExecution(cmdToRun);
+				} else if (code === 3) {
+					// Ctrl+C — abort current input line
+					term.write('^C');
+					inputBuffer = '';
+					printPrompt();
+				} else if (code === 12) {
+					// Ctrl+L — clear terminal screen
+					term.clear();
+					printPrompt();
+					if (inputBuffer) term.write(inputBuffer);
+				} else if (code === 9) {
+					// Tab — autocomplete against mockResponses
+					const prefix = inputBuffer.trimStart();
+					const matches = Object.keys(mockResponses)
+						.filter((k) => k.startsWith(prefix))
+						.sort();
+					if (matches.length === 1) {
+						inputBuffer = matches[0];
+						term.write(
+							'\r\x1b[K\x1b[1;32mroot@dc-node-01\x1b[0m:\x1b[1;34m~\x1b[0m# ' + inputBuffer
+						);
+					} else if (matches.length > 1) {
+						let common = matches[0];
+						for (const m of matches) {
+							while (!m.startsWith(common)) {
+								common = common.slice(0, -1);
+							}
+						}
+						if (common.length > prefix.length) {
+							inputBuffer = common;
+							term.write(
+								'\r\x1b[K\x1b[1;32mroot@dc-node-01\x1b[0m:\x1b[1;34m~\x1b[0m# ' + inputBuffer
+							);
+						} else {
+							term.write('\r\n' + matches.slice(0, 12).join('  '));
+							if (matches.length > 12) term.write(`  ... (+${matches.length - 12} more)`);
+							printPrompt();
+							term.write(inputBuffer);
+						}
+					}
 				} else if (code === 127) {
 					// Backspace
 					if (inputBuffer.length > 0) {
@@ -187,8 +232,10 @@
 			handleResize = () => fitAddon?.fit();
 			window.addEventListener('resize', handleResize);
 
-			if (initialCommand) {
-				setTimeout(() => runExternalCommand(initialCommand), 200);
+			const startupCmd = pendingExternalCmd || initialCommand;
+			if (startupCmd) {
+				pendingExternalCmd = null;
+				setTimeout(() => runExternalCommand(startupCmd), 200);
 			}
 		});
 
@@ -235,23 +282,23 @@
 			<span class="self-center font-bold text-neutral-content/60">Quick Macros:</span>
 			<button
 				onclick={() => runExternalCommand('dmidecode')}
-				class="btn-[9px] btn btn-ghost h-6 min-h-0 border border-base-300">dmidecode</button
+				class="btn btn-ghost h-6 min-h-0 border border-base-300 text-[9px]">dmidecode</button
 			>
 			<button
 				onclick={() => runExternalCommand('lsblk')}
-				class="btn-[9px] btn btn-ghost h-6 min-h-0 border border-base-300">lsblk</button
+				class="btn btn-ghost h-6 min-h-0 border border-base-300 text-[9px]">lsblk</button
 			>
 			<button
 				onclick={() => runExternalCommand('ethtool -m eth0')}
-				class="btn-[9px] btn btn-ghost h-6 min-h-0 border border-base-300">ethtool SFP</button
+				class="btn btn-ghost h-6 min-h-0 border border-base-300 text-[9px]">ethtool SFP</button
 			>
 			<button
 				onclick={() => runExternalCommand('nvme list')}
-				class="btn-[9px] btn btn-ghost h-6 min-h-0 border border-base-300">nvme list</button
+				class="btn btn-ghost h-6 min-h-0 border border-base-300 text-[9px]">nvme list</button
 			>
 			<button
 				onclick={() => runExternalCommand('ipmitool sensor list')}
-				class="btn-[9px] btn btn-ghost h-6 min-h-0 border border-base-300">ipmitool</button
+				class="btn btn-ghost h-6 min-h-0 border border-base-300 text-[9px]">ipmitool</button
 			>
 		</div>
 	</div>

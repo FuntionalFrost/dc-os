@@ -119,7 +119,7 @@ pnpm preview
 
 ## 🤝 Contributing
 
-Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on local setup, code style, and the PR workflow.
+Contributions are welcome! Feel free to open an issue or pull request following the repository's `pnpm check` and `pnpm lint` checks.
 
 Areas where help is especially appreciated:
 

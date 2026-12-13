@@ -21,6 +21,7 @@
 	// System States (Svelte 5 Runes)
 	let quizMode = $state<'STUDY' | 'EXAM'>('STUDY');
 	let selectedCategory = $state<string>('All');
+	let shuffleSeed = $state(0);
 
 	let currentQuestionIndex = $state(0);
 	let userAnswers = $state<Record<string, number>>({}); // Map of question.id -> chosen option index
@@ -32,12 +33,22 @@
 	// Timer States (Type-safe for browser runtime)
 	let timeRemaining = $state(900); // 15 minutes for Exam Mode
 
-	// Svelte 5 pure derived filters
-	let filteredQuestions = $derived(
-		selectedCategory === 'All'
-			? compTiaQuestions
-			: compTiaQuestions.filter((q) => q.category === selectedCategory)
-	);
+	// Svelte 5 pure derived filters (shuffled when shuffleSeed > 0)
+	let filteredQuestions = $derived.by(() => {
+		const base =
+			selectedCategory === 'All'
+				? [...compTiaQuestions]
+				: compTiaQuestions.filter((q) => q.category === selectedCategory);
+		if (shuffleSeed === 0) return base;
+		// Deterministic Fisher-Yates shuffle seeded per reset/shuffle action
+		let seed = shuffleSeed;
+		for (let i = base.length - 1; i > 0; i--) {
+			seed = (seed * 1664525 + 1013904223) >>> 0;
+			const j = seed % (i + 1);
+			[base[i], base[j]] = [base[j], base[i]];
+		}
+		return base;
+	});
 
 	let activeQuestion: Question = $derived(
 		filteredQuestions[currentQuestionIndex] || filteredQuestions[0] || compTiaQuestions[0]
@@ -118,6 +129,7 @@
 		currentQuestionIndex = 0;
 		quizCompleted = false;
 		timeRemaining = 900;
+		shuffleSeed = Math.floor(Math.random() * 0xffffffff) + 1;
 	}
 
 	useShortcuts({
@@ -182,12 +194,12 @@
 
 <SEO
 	title="CompTIA Exam Simulator (A+, Network+, Server+, Linux+)"
-	description="Certification practice exam bank covering CompTIA A+, Network+ (N10-008), Server+ (SK0-005), and Linux+ (XK0-005) with study verification and timed test modes."
+	description="Certification practice exam bank covering CompTIA A+, Network+ (N10-009), Server+ (SK0-005), and Linux+ (XK0-005) with study verification and timed test modes."
 	path="/quiz"
 	keywords={[
 		'comptia exam simulator online',
 		'comptia server+ sk0-005 practice test',
-		'comptia network+ n10-008 practice questions',
+		'comptia network+ n10-009 practice questions',
 		'comptia linux+ xk0-005 study mode',
 		'data center certification practice',
 		'hardware troubleshooting questions',
@@ -289,7 +301,7 @@
 
 						{#if quizMode === 'EXAM'}
 							<div
-								class="mt-2 max-h-72 w-full space-y-2 overflow-y-auto border-t border-base-200 pt-4 text-left"
+								class="mt-2 max-h-96 w-full space-y-2.5 overflow-y-auto border-t border-base-200 pt-4 text-left"
 							>
 								<h3 class="text-xs font-bold text-neutral-content uppercase">
 									Session Review Panel:
@@ -298,29 +310,41 @@
 									{@const answeredIdx = userAnswers[q.id]}
 									{@const isCorrect = answeredIdx === q.correctAnswer}
 									<div
-										class="flex items-center justify-between gap-2 rounded border border-base-300 bg-base-200 p-2 text-xs"
+										class="space-y-1.5 rounded-lg border border-base-300 bg-base-200 p-3 text-xs"
 									>
-										<div>
-											<p class="max-w-md truncate font-bold text-base-content">
+										<div class="flex items-start justify-between gap-2">
+											<p class="font-bold text-base-content">
 												Q{idx + 1}: {q.scenario}
 											</p>
-											<p class="mt-0.5 text-[10px] text-neutral-content">
-												Your answer: <span
-													class={isCorrect ? 'font-bold text-success' : 'font-bold text-error'}
-												>
-													{answeredIdx !== undefined ? q.options[answeredIdx] : 'Unanswered'}
-												</span>
-											</p>
-										</div>
-										<div>
 											{#if isCorrect}
-												<span class="badge badge-sm badge-success text-[10px] font-bold"
+												<span class="badge badge-sm badge-success shrink-0 text-[10px] font-bold"
 													>CORRECT</span
 												>
 											{:else}
-												<span class="badge badge-sm badge-error text-[10px] font-bold">MISS</span>
+												<span class="badge badge-sm badge-error shrink-0 text-[10px] font-bold"
+													>MISS</span
+												>
 											{/if}
 										</div>
+										<p class="text-[11px] text-neutral-content">
+											Your answer: <span
+												class={isCorrect ? 'font-bold text-success' : 'font-bold text-error'}
+											>
+												{answeredIdx !== undefined ? q.options[answeredIdx] : 'Unanswered'}
+											</span>
+										</p>
+										{#if !isCorrect}
+											<p class="text-[11px] text-neutral-content">
+												Correct answer: <span class="font-bold text-success"
+													>{q.options[q.correctAnswer]}</span
+												>
+											</p>
+										{/if}
+										<p
+											class="rounded border border-base-300 bg-base-100/70 p-2 text-[11px] leading-relaxed text-neutral-content/90"
+										>
+											{q.explanation}
+										</p>
 									</div>
 								{/each}
 							</div>

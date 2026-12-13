@@ -2,14 +2,23 @@
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import SEO from '#lib/components/SEO.svelte';
 	import TerminalSimulator from '#lib/components/TerminalSimulator.svelte';
+	import { onMount } from 'svelte';
 	import { Play, RotateCcw, Search, Terminal as TerminalIcon } from '@lucide/svelte';
-	import { ResizablePanels, Kbd, Badge, EmptyState } from 'yaxa-svelte';
+	import { ResizablePanels, Kbd, Badge, EmptyState, useMediaQuery } from 'yaxa-svelte';
 
 	type CommandCategory = 'all' | 'hardware' | 'storage' | 'network' | 'access' | 'logs' | 'system';
 
+	const isDesktop = useMediaQuery('(min-width: 768px)');
 	let terminalComp: { runExternalCommand: (cmd: string) => void } | null = $state(null);
 	let filterQuery = $state('');
 	let activeCategory = $state<CommandCategory>('all');
+
+	onMount(() => {
+		const cmdParam = new URLSearchParams(window.location.search).get('cmd');
+		if (cmdParam && terminalComp) {
+			terminalComp.runExternalCommand(cmdParam.trim());
+		}
+	});
 
 	const categoryTabs: { id: CommandCategory; label: string }[] = [
 		{ id: 'all', label: 'ALL' },
@@ -302,8 +311,8 @@
 	<!-- Split Screen via ResizablePanels -->
 	<div class="min-h-0 flex-1">
 		<ResizablePanels
-			direction="horizontal"
-			defaultSize={65}
+			direction={isDesktop.matches ? 'horizontal' : 'vertical'}
+			defaultSize={isDesktop.matches ? 65 : 58}
 			minSize={35}
 			maxSize={80}
 			storageKey="dc-terminal-panel-split"
@@ -333,7 +342,7 @@
 							<Search class="absolute top-2 left-2.5 h-3.5 w-3.5 text-neutral-content/50" />
 							<input
 								type="text"
-								placeholder="Search smartctl, nvme, ethtool..."
+								placeholder="Filter commands..."
 								bind:value={filterQuery}
 								class="input-bordered input input-xs w-full pl-8 font-mono text-xs"
 							/>

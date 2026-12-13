@@ -129,7 +129,7 @@ Usable Range: ${parsedSubnet.firstUsable} - ${parsedSubnet.lastUsable} (${parsed
 				{#each quickPresets as preset (preset.val)}
 					<button
 						onclick={() => (cidrInput = preset.val)}
-						class="btn-[10px] btn btn-ghost h-8 min-h-0 border border-base-300 bg-base-200 font-mono hover:border-primary"
+						class="btn btn-ghost h-8 min-h-0 border border-base-300 bg-base-200 font-mono text-[10px] hover:border-primary"
 					>
 						{preset.label}
 					</button>

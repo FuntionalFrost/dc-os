@@ -101,6 +101,11 @@
 						min="1"
 						max="144"
 						bind:value={fiberNumberInput}
+						oninput={() => {
+							if (fiberNumberInput !== null && fiberNumberInput > 144) {
+								fiberNumberInput = 144;
+							}
+						}}
 						class="input-bordered text-md input input-sm input-primary h-9 font-mono font-bold"
 					/>
 				</div>

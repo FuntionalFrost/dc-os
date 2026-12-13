@@ -20,7 +20,7 @@ export const portalModules: PortalModule[] = [
 		id: 'terminal',
 		title: 'KVM CLI TERMINAL',
 		description:
-			'Full-screen interactive `xterm.js` terminal simulator with ANSI colors, command history, and hardware diagnostic outputs.',
+			'Full-screen interactive xterm.js terminal simulator with ANSI colors, command history, and hardware diagnostic outputs.',
 		href: 'terminal',
 		buttonText: 'OPEN CONSOLE',
 		icon: Terminal,
@@ -34,7 +34,7 @@ export const portalModules: PortalModule[] = [
 		id: 'cheat-sheet',
 		title: 'HOST OS & DIAGNOSTICS',
 		description:
-			'Linux boot stages, FHS directory maps, field troubleshooting scenarios, and interactive command generators (`tar`, `ip route`).',
+			'Linux boot stages, FHS directory maps, field troubleshooting scenarios, and interactive command generators (tar, ip route).',
 		href: 'cheat-sheet',
 		buttonText: 'SYSADMIN SUITE',
 		icon: Cpu,

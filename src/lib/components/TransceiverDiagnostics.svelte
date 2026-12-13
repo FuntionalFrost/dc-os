@@ -9,7 +9,9 @@
 	} from '#lib/data/transceivers.js';
 
 	let formFactor = $state<'SFP+' | 'QSFP28' | 'QSFP-DD'>('SFP+');
+	let domDirection = $state<'mw-to-dbm' | 'dbm-to-mw'>('mw-to-dbm');
 	let inputMilliwatts = $state(0.38); // 0.380 mW default
+	let inputDbm = $state(-4.2);
 	let activeTab = $state<'specs' | 'ports' | 'dom'>('specs');
 
 	const tabs: TabItem[] = [
@@ -42,16 +44,23 @@
 		{ key: 'description', label: 'Data Center Function', sortable: true }
 	];
 
-	// Optical Power formula: dBm = 10 * log10(P_mW)
+	// Optical Power formulas: dBm = 10 * log10(P_mW), P_mW = 10^(dBm / 10)
 	let calculatedDbm = $derived.by(() => {
-		if (inputMilliwatts <= 0) return '-∞';
-		const dbm = 10 * Math.log10(inputMilliwatts);
-		return dbm.toFixed(2);
+		if (inputMilliwatts <= 0 || isNaN(inputMilliwatts)) return '-∞';
+		return (10 * Math.log10(inputMilliwatts)).toFixed(2);
 	});
+
+	let calculatedMw = $derived.by(() => {
+		if (isNaN(inputDbm)) return '0.0000';
+		const mw = Math.pow(10, inputDbm / 10);
+		return mw >= 1 ? mw.toFixed(3) : mw.toFixed(4);
+	});
+
+	let activeDbmNum = $derived(domDirection === 'mw-to-dbm' ? parseFloat(calculatedDbm) : inputDbm);
 
 	// Evaluate optical power status thresholds
 	let opticalStatus = $derived.by(() => {
-		const dbmVal = parseFloat(calculatedDbm);
+		const dbmVal = activeDbmNum;
 		if (isNaN(dbmVal))
 			return { label: 'NO SIGNAL', color: 'text-error', bg: 'bg-error/20 border-error/40' };
 		if (dbmVal > 2.5)
@@ -274,38 +283,84 @@
 					</div>
 				</div>
 
-				<!-- Optical Power Conversion (mW to dBm) -->
+				<!-- Optical Power Conversion (mW <-> dBm) -->
 				<div class="space-y-3 rounded-xl border border-base-300 bg-base-200/80 p-4">
-					<div class="flex items-center justify-between border-b border-base-300 pb-2">
+					<div
+						class="flex flex-wrap items-center justify-between gap-2 border-b border-base-300 pb-2"
+					>
 						<span class="flex items-center gap-1.5 text-[11px] font-bold text-accent uppercase">
 							<Cable class="h-3.5 w-3.5" /> DOM Rx Optical Telemetry
 						</span>
-						<span class="text-[9px] text-neutral-content/60">Formula: 10·log₁₀(mW)</span>
+						<div class="flex gap-1 rounded-lg border border-base-300 bg-base-300/60 p-0.5">
+							<button
+								type="button"
+								onclick={() => (domDirection = 'mw-to-dbm')}
+								class="btn btn-xs h-5 min-h-0 px-2 font-mono text-[9px] {domDirection ===
+								'mw-to-dbm'
+									? 'btn-primary text-primary-content'
+									: 'btn-ghost'}"
+							>
+								mW → dBm
+							</button>
+							<button
+								type="button"
+								onclick={() => (domDirection = 'dbm-to-mw')}
+								class="btn btn-xs h-5 min-h-0 px-2 font-mono text-[9px] {domDirection ===
+								'dbm-to-mw'
+									? 'btn-primary text-primary-content'
+									: 'btn-ghost'}"
+							>
+								dBm → mW
+							</button>
+						</div>
 					</div>
 
-					<div class="form-control">
-						<span class="label py-0.5 text-[10px] font-bold text-neutral-content/70 uppercase">
-							Laser Rx Power Input (Milliwatts - mW):
-						</span>
-						<input
-							type="number"
-							step="0.01"
-							min="0"
-							bind:value={inputMilliwatts}
-							class="input-bordered input input-sm input-primary w-full font-mono text-xs font-bold"
-						/>
-					</div>
+					{#if domDirection === 'mw-to-dbm'}
+						<div class="form-control">
+							<span class="label py-0.5 text-[10px] font-bold text-neutral-content/70 uppercase">
+								Laser Rx Power Input (Milliwatts - mW):
+							</span>
+							<input
+								type="number"
+								step="0.01"
+								min="0"
+								bind:value={inputMilliwatts}
+								class="input-bordered input input-sm input-primary w-full font-mono text-xs font-bold"
+							/>
+						</div>
+					{:else}
+						<div class="form-control">
+							<span class="label py-0.5 text-[10px] font-bold text-neutral-content/70 uppercase">
+								Laser Rx Power Input (Decibel-Milliwatts - dBm):
+							</span>
+							<input
+								type="number"
+								step="0.1"
+								bind:value={inputDbm}
+								class="input-bordered input input-sm input-primary w-full font-mono text-xs font-bold"
+							/>
+						</div>
+					{/if}
 
 					<div
 						class="flex items-center justify-between rounded-xl border p-3.5 shadow-inner {opticalStatus.bg}"
 					>
 						<div>
-							<p class="text-[9px] font-bold text-neutral-content/70 uppercase">
-								Calculated Decibel-Milliwatts:
-							</p>
-							<p class="font-mono text-2xl font-black text-primary">
-								{calculatedDbm} <span class="text-xs font-bold text-neutral-content">dBm</span>
-							</p>
+							{#if domDirection === 'mw-to-dbm'}
+								<p class="text-[9px] font-bold text-neutral-content/70 uppercase">
+									Calculated Decibel-Milliwatts (10·log₁₀(mW)):
+								</p>
+								<p class="font-mono text-2xl font-black text-primary">
+									{calculatedDbm} <span class="text-xs font-bold text-neutral-content">dBm</span>
+								</p>
+							{:else}
+								<p class="text-[9px] font-bold text-neutral-content/70 uppercase">
+									Calculated Optical Power (10^(dBm/10)):
+								</p>
+								<p class="font-mono text-2xl font-black text-primary">
+									{calculatedMw} <span class="text-xs font-bold text-neutral-content">mW</span>
+								</p>
+							{/if}
 						</div>
 						<div class="text-right">
 							<span class="block text-[9px] font-bold text-neutral-content/60 uppercase">
@@ -326,7 +381,7 @@
 					showExport={true}
 					showColumnToggle={true}
 					pagination={true}
-					pageSize={12}
+					pageSize={10}
 					class="border border-base-300 bg-base-200/40"
 				>
 					{#snippet cell(port, column)}

@@ -44,9 +44,9 @@
 		{ value: 'BOOT', label: 'BOOT PROCESS', icon: TerminalIcon },
 		{ value: 'FHS', label: 'FHS MAP', icon: HardDrive },
 		{ value: 'REMOTING', label: 'REMOTING & SSH', icon: Server },
-		{ value: 'PORTS', label: 'PORTS & TUNNELING', icon: Network },
+		{ value: 'PORTS', label: 'PORTS', icon: Network },
 		{ value: 'PRIVILEGE', label: 'SUDO & USERS', icon: ShieldCheck },
-		{ value: 'STORAGE', label: 'STORAGE (DF -H)', icon: HardDrive }
+		{ value: 'STORAGE', label: 'STORAGE', icon: HardDrive }
 	];
 
 	const bootTimelineItems: TimelineItem[] = bootStages.map((stage, idx) => ({
@@ -86,7 +86,9 @@
 				<FolderTree class="h-4 w-4" /> Linux System Architecture & Administration
 			</h2>
 
-			<Tabs items={tabItems} bind:value={activeTab} variant="segmented" class="text-xs" />
+			<div class="max-w-full overflow-x-auto">
+				<Tabs items={tabItems} bind:value={activeTab} variant="segmented" class="text-xs" />
+			</div>
 		</div>
 
 		<!-- TAB 1: BOOT PROCESS -->
